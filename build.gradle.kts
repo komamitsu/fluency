@@ -11,7 +11,7 @@ plugins {
   `java-library`
   signing
   `maven-publish`
-  id("com.gradleup.shadow") version "8.3.11"
+  id("com.gradleup.shadow") version "9.6.1"
   id("org.jreleaser") version "1.27.0"
   id("com.diffplug.spotless") version "6.13.0"
 }
