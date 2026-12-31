@@ -11,8 +11,8 @@ plugins {
   `java-library`
   signing
   `maven-publish`
-  id("com.gradleup.shadow") version "8.3.5"
-  id("org.jreleaser") version "1.22.0"
+  id("com.gradleup.shadow") version "8.3.11"
+  id("org.jreleaser") version "1.27.0"
   id("com.diffplug.spotless") version "6.13.0"
 }
 
@@ -36,18 +36,18 @@ subprojects {
   }
 
   dependencies {
-    implementation("org.slf4j:slf4j-api:2.0.17")
-    implementation("org.msgpack:jackson-dataformat-msgpack:0.9.11")
+    implementation("org.slf4j:slf4j-api:2.0.20")
+    implementation("org.msgpack:jackson-dataformat-msgpack:0.9.15")
     implementation("org.komamitsu:phi-accural-failure-detector:0.0.5")
     implementation("net.jodah:failsafe:2.4.4")
 
-    testImplementation("org.junit.jupiter:junit-jupiter-api:5.10.2")
-    testImplementation("org.junit.jupiter:junit-jupiter-engine:5.11.3")
-    testImplementation("org.junit.jupiter:junit-jupiter-params:5.10.2")
-    testImplementation("ch.qos.logback:logback-classic:1.3.14")
-    testImplementation("org.assertj:assertj-core:3.27.6")
+    testImplementation(platform("org.junit:junit-bom:5.14.5"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation("ch.qos.logback:logback-classic:1.3.16")
+    testImplementation("org.assertj:assertj-core:3.27.7")
     testImplementation("org.mockito:mockito-core:4.11.0")
-    testImplementation("com.google.guava:guava:33.4.0-jre")
+    testImplementation("com.google.guava:guava:33.8.0-jre")
   }
 
   base {
