@@ -13,7 +13,7 @@ plugins {
   `maven-publish`
   id("com.gradleup.shadow") version "8.3.11"
   id("org.jreleaser") version "1.27.0"
-  id("com.diffplug.spotless") version "6.13.0"
+  id("com.diffplug.spotless") version "8.12.0"
 }
 
 group = "org.komamitsu"
