@@ -1,3 +1,17 @@
+## 2.7.5 (2026-12-31)
+
+Bugfix:
+
+- Fix `NoClassDefFoundError` when creating a Fluency instance for Treasure Data by upgrading `td-client`
+
+Improvements:
+
+- Keep the existing upload format without checksum trailers when a custom endpoint is set for AWS S3
+
+Misc:
+
+- Upgrade dependency versions
+
 ## 2.7.4 (2026-01-04)
 
 Misc:
