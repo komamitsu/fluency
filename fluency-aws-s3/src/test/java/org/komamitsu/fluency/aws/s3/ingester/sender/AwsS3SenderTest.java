@@ -40,6 +40,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 import org.komamitsu.fluency.RetryableException;
 import software.amazon.awssdk.auth.credentials.AwsCredentials;
 import software.amazon.awssdk.auth.credentials.AwsCredentialsProvider;
+import software.amazon.awssdk.core.checksums.RequestChecksumCalculation;
 import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.s3.S3Client;
@@ -59,6 +60,8 @@ class AwsS3SenderTest {
 
     verify(s3ClientBuilder, times(1)).build();
     verify(s3ClientBuilder, times(0)).endpointOverride(any());
+    verify(s3ClientBuilder, times(0))
+        .requestChecksumCalculation(any(RequestChecksumCalculation.class));
     verify(s3ClientBuilder, times(0)).region(any());
     verify(s3ClientBuilder, times(0)).credentialsProvider(any());
   }
@@ -90,6 +93,8 @@ class AwsS3SenderTest {
     verify(s3ClientBuilder, times(1)).build();
     verify(s3ClientBuilder, times(1))
         .endpointOverride(eq(URI.create("https://another.s3endpoi.nt")));
+    verify(s3ClientBuilder, times(1))
+        .requestChecksumCalculation(RequestChecksumCalculation.WHEN_REQUIRED);
     verify(s3ClientBuilder, times(1)).region(eq(Region.AP_NORTHEAST_1));
     verify(s3ClientBuilder, times(1)).credentialsProvider(any());
   }

@@ -43,6 +43,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
 import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
+import software.amazon.awssdk.core.checksums.RequestChecksumCalculation;
 import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.s3.S3Client;
@@ -96,6 +97,8 @@ public class AwsS3Sender implements Closeable, Sender {
       try {
         URI uri = new URI(config.getEndpoint());
         s3ClientBuilder.endpointOverride(uri);
+        // S3-compatible services may not support the checksum trailers the SDK sends by default.
+        s3ClientBuilder.requestChecksumCalculation(RequestChecksumCalculation.WHEN_REQUIRED);
       } catch (URISyntaxException e) {
         throw new NonRetryableException(
             String.format("Invalid endpoint. %s", config.getEndpoint()), e);

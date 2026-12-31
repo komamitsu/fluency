@@ -11,3 +11,9 @@ updates:
       interval: "daily"
     assignees:
       - "komamitsu"
+    ignore:
+      # Fluency is tested with Java 8. Logback 1.4+ requires Java 11 and JUnit 6+ requires Java 17.
+      - dependency-name: "ch.qos.logback:logback-classic"
+        versions: [">=1.4"]
+      - dependency-name: "org.junit*"
+        versions: [">=6"]
